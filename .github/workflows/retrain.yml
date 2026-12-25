@@ -1,0 +1,17 @@
+name: Scheduled retraining
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -e .
+      - name: Restore versioned data
+        run: dvc pull || echo "Configure a remote before scheduled retraining"
+      - name: Validate, train, backtest, gate and package
+        run: retail-forecast run-pipeline --config configs/base.yaml
