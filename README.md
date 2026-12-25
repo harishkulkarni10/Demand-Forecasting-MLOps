@@ -1,47 +1,47 @@
 # Retail Demand Forecasting & Inventory Intelligence
 
-**Production-ready MLOps system for 28-day SKU × store demand forecasting and inventory planning.**
+**Production-ready MLOps system for 28-day SKU x store demand forecasting and inventory planning.**
 
-Built on the public **M5 retail dataset** from Zenodo, this project demonstrates a complete machine learning pipeline from raw data to deployed serving and inventory recommendations.
+Built on the public M5 retail dataset from Zenodo, this project demonstrates a complete machine learning pipeline from raw data to deployed serving and inventory recommendations.
 
 ---
 
-## 📖 Overview
+## Overview
 
 This MLOps project covers the full lifecycle of a demand forecasting system:
 
-- **Data Ingestion**: Download and validate the M5 retail dataset from Zenodo
-- **Schema Validation**: Enforce column structure and data integrity
-- **Feature Engineering**: Create lag, rolling window, calendar, and price features
-- **Model Training**: LightGBM global regressor with backtesting and WAPE-based champion gating
-- **Model Evaluation**: Segment metrics, baseline comparison, quality gates
-- **Inventory Planning**: Convert forecasts to replenishment recommendations with safety stock
-- **Experiment Tracking**: MLflow integration with SQLite backend
-- **Pipeline Orchestration**: DVC-managed stages (features → train → score)
-- **Serving**: FastAPI endpoint for real-time predictions
-- **Monitoring**: Data quality summaries and drift detection
-- **CI/CD**: GitHub Actions for testing and weekly scheduled retraining
+- Data Ingestion: Download and validate the M5 retail dataset from Zenodo
+- Schema Validation: Enforce column structure and data integrity
+- Feature Engineering: Create lag, rolling window, calendar, and price features
+- Model Training: LightGBM global regressor with backtesting and WAPE-based champion gating
+- Model Evaluation: Segment metrics, baseline comparison, quality gates
+- Inventory Planning: Convert forecasts to replenishment recommendations with safety stock
+- Experiment Tracking: MLflow integration with SQLite backend
+- Pipeline Orchestration: DVC-managed stages (features -> train -> score)
+- Serving: FastAPI endpoint for real-time predictions
+- Monitoring: Data quality summaries and drift detection
+- CI/CD: GitHub Actions for testing and weekly scheduled retraining
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```text
-raw M5 CSVs          →  validation         →  long-form feature table
-       │                                   │
-       └─────▶  feature engineering  ──────▶  LightGBM global regressor
-                                                │
-                                                ├──▶ MLflow experiment tracking
-                                                ├──▶ Backtesting & WAPE gate
-                                                ├──▶ Champion model (champion.joblib)
-                                                └──▶ Batch forecasts & inventory plan
+raw M5 CSVs      ->  validation      ->  long-form feature table
+    |                  |
+    └----->  feature engineering  ->  LightGBM global regressor
+                                       |
+                                       -> MLflow experiment tracking
+                                       -> Backtesting & WAPE gate
+                                       -> Champion model (champion.joblib)
+                                       -> Batch forecasts & inventory plan
 ```
 
-See [docs/architecture.md](docs/architecture.md) for detailed diagrams and data flow descriptions.
+See `docs/architecture.md` for detailed diagrams and data flow descriptions.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Bootstrap the environment
 
@@ -74,7 +74,7 @@ retail-forecast train --config configs/base.yaml
 retail-forecast run-pipeline --config configs/base.yaml
 ```
 
-This executes: validate → build-features → train → evaluate → batch-score → inventory-plan
+This executes: validate -> build-features -> train -> evaluate -> batch-score -> inventory-plan
 
 ### 5. Start the serving API
 
@@ -96,10 +96,10 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 
 ---
 
-## 📦 Available Commands
+## Available Commands
 
 | Command | Description |
-|---------|-------------|
+| ------- | ----------- |
 | `retail-forecast download-data` | Download M5 dataset from Zenodo |
 | `retail-forecast validate-data` | Validate raw data integrity |
 | `retail-forecast build-features` | Build feature table from raw data |
@@ -112,53 +112,53 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 
 ---
 
-## 🛠️ Project Structure
+## Project Structure
 
 ```
 demand-forecasting-mlops/
-├── .github/                # GitHub Actions workflows (CI + weekly retraining)
-├── configs/                # YAML configuration (base.yaml)
-│   └── base.yaml           # LightGBM, features, evaluation, inventory config
-├── data/                   # Raw (zenodo) and processed data
-│   ├── raw/                # M5 CSVs (calendar.csv, sell_prices.csv, sales_train_validation.csv)
-│   └── processed/          # features.parquet (generated)
-├── docs/                   # Architecture documentation
-├── models/                 # Trained model artifacts (champion.joblib)
-├── notebooks/              # Jupyter notebooks (audit, feature engineering, experiments, evaluation, inventory)
-├── scripts/                # Monitoring scripts (drift report generator)
-├── src/                    # Python package (retail_forecasting)
-│   ├── __init__.py         # Package init + __version__
-│   ├── config.py           # Pydantic Settings configuration loader
-│   ├── cli.py              # Typer CLI commands
-│   ├── data/               # Data ingestion, transformation, validation, schemas
-│   ├── evaluation.py       # WAPE, MAE, RMSE, bias, segment metrics
-│   ├── inventory.py        # Reorder point, safety stock, replenishment planning
-│   ├── models.py           # LightGBM ForecastModel, fit_global_model, save/load
-│   ├── monitoring.py       # Data quality summary, drift report
-│   ├── pipeline.py         # recursive_forecast, train_and_backtest, batch_score, run_all
-│   ├── serving/            # FastAPI serving API
-│   │   ├── __init__.py
-│   │   └── api.py
-│   └── tests/              # (test_*.py - quality gates)
-├── .env.example            # Environment variables template
-├── .gitignore              # Git exclusions
-├── COMMANDS.md             # Local development commands reference
-├── Dockerfile              # Container definition
-├── docker-compose.yml      # Local services (FastAPI + MLflow)
-├── dvc.yaml                # Pipeline stages (features → train → score)
-├── pyproject.toml          # Project metadata & dependencies
-├── mlflow.db               # SQLite experiment tracking backend
-└── README.md               # You are here
+ .github/                # GitHub Actions workflows (CI + weekly retraining)
+ configs/                # YAML configuration (base.yaml)
+   └── base.yaml         # LightGBM, features, evaluation, inventory config
+ data/                   # Raw (zenodo) and processed data
+   ├── raw/              # M5 CSVs (calendar.csv, sell_prices.csv, sales_train_validation.csv)
+   └── processed/        # features.parquet (generated)
+ docs/                   # Architecture documentation
+ models/                 # Trained model artifacts (champion.joblib)
+ notebooks/              # Jupyter notebooks (audit, feature engineering, experiments, evaluation, inventory)
+ scripts/                # Monitoring scripts (drift report generator)
+ src/                    # Python package (retail_forecasting)
+   ├── __init__.py       # Package init + __version__
+   ├── config.py         # Pydantic Settings configuration loader
+   ├── cli.py            # Typer CLI commands
+   ├── data/             # Data ingestion, transformation, validation, schemas
+   ├── evaluation.py     # WAPE, MAE, RMSE, bias, segment metrics
+   ├── inventory.py      # Reorder point, safety stock, replenishment planning
+   ├── models.py         # LightGBM ForecastModel, fit_global_model, save/load
+   ├── monitoring.py     # Data quality summary, drift report
+   ├── pipeline.py       # recursive_forecast, train_and_backtest, batch_score, run_all
+   ├── serving/          # FastAPI serving API
+   │   ├── __init__.py
+   │   └── api.py
+   └── tests/            # (test_*.py - quality gates)
+ .env.example            # Environment variables template
+ .gitignore              # Git exclusions
+ COMMANDS.md             # Local development commands reference
+ Dockerfile              # Container definition
+ docker-compose.yml      # Local services (FastAPI + MLflow)
+ dvc.yaml                # Pipeline stages (features -> train -> score)
+ pyproject.toml          # Project metadata & dependencies
+ mlflow.db               # SQLite experiment tracking backend
+ README.md               # You are here
 ```
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 Edit `configs/base.yaml` to customize:
 
 | Section | Key Parameters |
-|---------|---------------|
+| ------- | ------------- |
 | **project** | `name`, `seed` |
 | **data** | `max_series` (limit SKUs), `train_end_day`, `validation_days`, `forecast_horizon` |
 | **features** | `lags` `[1, 7, 14, 28]`, `rolling_windows` `[7, 28]`, `min_history_days` |
@@ -168,7 +168,7 @@ Edit `configs/base.yaml` to customize:
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Run the full test suite:
 
@@ -183,7 +183,7 @@ Individual test files:
 
 ---
 
-## 📦 Deployment
+## Deployment
 
 ### Docker
 
@@ -206,12 +206,12 @@ This starts:
 
 ---
 
-## 📊 Data Dictionary
+## Data Dictionary
 
 ### M5 Dataset Files (downloaded from Zenodo)
 
 | File | Description |
-|------|-------------|
+| ---- | ----------- |
 | `sales_train_validation.csv` | Historical daily sales per SKU-store (columns d_1 through d_1913) |
 | `calendar.csv` | Date metadata (events, wday, month, year, snap indicators) |
 | `sell_prices.csv` | Walmart pricing per store-item-week |
@@ -229,21 +229,21 @@ This starts:
 
 ---
 
-## 👥 Authors
+## Authors
 
-**Harish Kulkarni** - *Initial work*
+Harish Kulkarni - *Initial work*
 
 See the [GitHub repository](https://github.com/harishkulkarni10/Demand-Forecasting-MLOps) for full contribution history.
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the repository for details.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - M5 Competition dataset (available on Zenodo: [10.5281/zenodo.10203108](https://zenodo.org/records/10203108))
 - LightGBM, scikit-learn, pandas, PyYAML, pydantic-evltra teams
