@@ -1,0 +1,14 @@
+stages:
+  features:
+    cmd: retail-forecast build-features --config configs/base.yaml
+    deps: [src/retail_forecasting, configs/base.yaml, data/raw]
+    outs: [data/processed/features.parquet]
+  train:
+    cmd: retail-forecast train --config configs/base.yaml
+    deps: [src/retail_forecasting, configs/base.yaml, data/processed/features.parquet]
+    outs: [models/champion.joblib]
+    metrics: [artifacts/train_metrics.json]
+  score:
+    cmd: retail-forecast batch-score --config configs/base.yaml
+    deps: [src/retail_forecasting, models/champion.joblib, data/processed/features.parquet]
+    outs: [artifacts/forecasts.parquet]
