@@ -1,0 +1,47 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+mlruns/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+artifacts/
+.env
+
+# Local ML experiment tracking
+mlflow.db
+mlflow.db-*
+mlartifacts/
+
+# DVC local state (keep dvc.yaml and shareable DVC configuration)
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# Notebook and editor artefacts
+notebooks/.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Test, coverage, and runtime output
+htmlcov/
+coverage.xml
+*.cover
+*.log
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and private keys
+secrets/
+*.pem
+*.key
